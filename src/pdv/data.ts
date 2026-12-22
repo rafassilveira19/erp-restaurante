@@ -1,5 +1,5 @@
-export type StationId = "atendimento" | "cozinha" | "cafe";
-export type Origin = "Mesa" | "Delivery" | "iFood" | "99Food" | "Retirada";
+export type StationId = string;
+export type Origin = "Mesa" | "Delivery" | "iFood" | "99Food" | "Retirada" | "Encomenda";
 export type OrderStatus = "novo" | "em_preparo" | "finalizado";
 
 export interface Product {
@@ -9,6 +9,12 @@ export interface Product {
   station: StationId;
   paused?: boolean;
   prepMinutes: number;
+  category?: string;
+  photo?: string;
+  ncm?: string;
+  cfop?: string;
+  unit?: string;
+  schedulable?: boolean;
 }
 
 export interface OrderItem {
@@ -27,6 +33,13 @@ export interface Order {
   station: StationId;
   origin: Origin;
   table?: string;
+  tableId?: number;
+  phone?: string;
+  paid?: boolean;
+  paidAt?: number;
+  scheduledFor?: number;
+  board?: string;
+  address?: string;
   customer: string;
   status: OrderStatus;
   createdAt: number;
@@ -39,7 +52,7 @@ export const stations: { id: StationId; label: string; hint: string }[] = [
   { id: "cafe", label: "Café", hint: "Bebidas e sobremesas" },
 ];
 
-export const origins: Origin[] = ["Mesa", "Delivery", "iFood", "99Food", "Retirada"];
+export const origins: Origin[] = ["Mesa", "Delivery", "iFood", "99Food", "Retirada", "Encomenda"];
 
 // Dados de exemplo editáveis. Troque pelos produtos reais do restaurante.
 export const products: Product[] = [
@@ -65,12 +78,12 @@ function item(productId: string, qty: number, note?: string): OrderItem {
 export function seedOrders(now = Date.now()): Order[] {
   const min = 60_000;
   return [
-    { id: "o1", code: "#1042", station: "atendimento", origin: "Mesa", table: "Mesa 7", customer: "Maria Clara", status: "novo", createdAt: now - 4 * min, items: [item("croissant-parma", 1), item("cookie", 2, "Aquecer um pouco")] },
+    { id: "o1", code: "#1042", station: "atendimento", origin: "Mesa", table: "Mesa 7", tableId: 7, customer: "Maria Clara", status: "novo", createdAt: now - 4 * min, items: [item("croissant-parma", 1), item("cookie", 2, "Aquecer um pouco")] },
     { id: "o2", code: "#1043", station: "atendimento", origin: "Retirada", customer: "Laura", status: "em_preparo", createdAt: now - 11 * min, items: [item("croissant-nutella", 1)] },
-    { id: "o3", code: "#1044", station: "cozinha", origin: "Mesa", table: "Mesa 4", customer: "Pamela", status: "novo", createdAt: now - 6 * min, items: [item("executivo", 2, "Um sem cebola"), item("omelete", 1)] },
+    { id: "o3", code: "#1044", station: "cozinha", origin: "Mesa", table: "Mesa 4", tableId: 4, customer: "Pamela", status: "novo", createdAt: now - 6 * min, items: [item("executivo", 2, "Um sem cebola"), item("omelete", 1)] },
     { id: "o4", code: "#1045", station: "cozinha", origin: "iFood", customer: "Delivery iFood", status: "em_preparo", createdAt: now - 18 * min, items: [item("sanduiche", 3)] },
-    { id: "o5", code: "#1046", station: "cafe", origin: "Mesa", table: "Mesa 2", customer: "Patricia", status: "novo", createdAt: now - 3 * min, items: [item("cappuccino", 1, "Com chantilly"), item("suco", 1)] },
+    { id: "o5", code: "#1046", station: "cafe", origin: "Mesa", table: "Mesa 2", tableId: 2, customer: "Patricia", status: "novo", createdAt: now - 3 * min, items: [item("cappuccino", 1, "Com chantilly"), item("suco", 1)] },
     { id: "o6", code: "#1047", station: "cafe", origin: "99Food", customer: "Delivery 99Food", status: "em_preparo", createdAt: now - 9 * min, items: [item("espresso", 2)] },
-    { id: "o7", code: "#1038", station: "atendimento", origin: "Mesa", table: "Mesa 9", customer: "Carol", status: "finalizado", createdAt: now - 42 * min, items: [{ ...item("cookie", 1), done: true }] },
+    { id: "o7", code: "#1038", station: "atendimento", origin: "Mesa", table: "Mesa 9", tableId: 9, customer: "Carol", status: "finalizado", createdAt: now - 42 * min, items: [{ ...item("cookie", 1), done: true }] },
   ];
 }

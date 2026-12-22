@@ -56,9 +56,14 @@ Limitações honestas desta versão: ainda não tem servidor, banco de dados, lo
 
 ## Estrutura
 
-- `src/pdv/` PDVs por estação
-- `src/cozinha/` tela da cozinha
-- `src/cardapio/` cardápio e QR Code
-- `src/clientes/` cadastro e clube VIP
-- `src/gerencia/` insumos, estoque e financeiro
-- `src/shared/` tipos e regras compartilhadas
+- `src/main.ts` telas e regras
+- `src/pdv/data.ts` tipos e dados de exemplo
+- `src/style.css` estilos
+
+Usuários da demonstração: Gerente (PIN 1234) e Atendente (PIN 0000). Sem servidor, não é segurança real.
+
+## Acessos
+
+- Operação: `/`
+- Gerenciamento: `/gerencia.html` (ou `/#gerencia`)
+- Pedidos do cliente: `/pedir.html` (ou `/#pedir`)
