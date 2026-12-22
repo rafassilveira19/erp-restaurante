@@ -1,0 +1,18 @@
+{
+  "name": "erp-restaurante",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ERP de gestão de restaurante com PDVs por estação, cardápio por QR Code, clube VIP e gerência",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
