@@ -1,4 +1,2 @@
-import { stations } from "./shared/types.js";
-
-console.log("ERP Restaurante");
-console.log("Estações do PDV:", stations.join(", "));
+// Ponto de entrada do app web fica em src/main.ts, carregado pelo index.html.
+export {};

@@ -40,6 +40,20 @@ npm install
 npm run dev
 ```
 
+Depois abra o endereço que o Vite mostrar no terminal, normalmente http://localhost:5173. No VS Code, abra esta pasta, use o terminal integrado e rode os mesmos comandos.
+
+Para conferir a compilação:
+
+```bash
+npm run build
+```
+
+## Estado atual
+
+Site inteiro em Vite com TypeScript e dados de exemplo editáveis, salvos no navegador. Telas: PDV por estação, cozinha, pedidos, delivery, mesas e balcão, cardápio, loja do cliente com QR Code de exemplo, clientes e clube VIP, feedbacks, estoque, financeiro, gerência, marca e ajustes.
+
+Limitações honestas desta versão: ainda não tem servidor, banco de dados, login real, integração com iFood, 99Food, Pix ou maquininha, nem envio real de e-mail. O QR Code é um exemplo visual. Isso entra na versão de produto.
+
 ## Estrutura
 
 - `src/pdv/` PDVs por estação
